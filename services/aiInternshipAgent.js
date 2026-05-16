@@ -10,13 +10,13 @@ const client = new OpenAI({
 
 async function ask_agent(pdfPath, studentFullName) {
     try {
-        console.log("📄 Step 1: Reading internship PDF file...");
+       
 
         const dataBuffer = fs.readFileSync(pdfPath);
         const pdfData = await pdfParse(dataBuffer);
         const extractedText = pdfData.text.trim();
 
-        console.log("✅ PDF Text Extracted. Character Count:", extractedText.length);
+       
 
         if (extractedText.length < 30) {
             console.log("⚠️ No digital text found. Likely a scanned image PDF.");
@@ -26,7 +26,7 @@ async function ask_agent(pdfPath, studentFullName) {
             };
         }
 
-        console.log("🤖 Step 2: Sending text to NVIDIA NIM (Llama 3.1 70B)...");
+   
 
         const prompt = `
 You are an expert HR and internship document analysis assistant.
@@ -44,7 +44,7 @@ Carefully analyze the document and extract the following information:
 2. **isStudentMatch**: Compare it to "${studentFullName}". Allow minor differences (reversed name order, accents, abbreviations). Return true/false.
 3. **enterpriseName**: The full official name of the company/organization where the internship took place.
 4. **department**: The department, team, or service within the company (e.g., "IT Department", "R&D Division"). Return null if not found.
-5. **project**: The main project(s) or mission(s) the intern worked on. Summarize in one or two sentences. Return null if not found.
+5. **project**: The main project(s) or mission(s) the intern worked on. Summarize in a few words, no need to include project details. Return null if not found.
 6. **startDate**: The internship start date. Format as YYYY-MM-DD. Return null if not found.
 7. **endDate**: The internship end date. Format as YYYY-MM-DD. Return null if not found.
 8. **durationDays**: Leave this as null. It will be calculated automatically by the server logic.
@@ -112,15 +112,15 @@ JSON FORMAT:
 
             // ONLY fall back to code calculation for months if the AI failed to find a stated text value
             if (parsedData.durationMonths === null || parsedData.durationMonths === undefined) {
-                console.log("ℹ️ Month duration missing from text. Using date fallback calculation...");
+               
                 parsedData.durationMonths = parseFloat((diffDays / 30.44).toFixed(1));
             } else {
                 // Ensure it is a clean float number
                 parsedData.durationMonths = parseFloat(parsedData.durationMonths);
-                console.log(`✅ Kept text-extracted durationMonths value: ${parsedData.durationMonths}`);
+              
             }
 
-            console.log(`✅ Date verification completed: ${parsedData.durationDays} days / ${parsedData.durationMonths} months`);
+          
         }
         // ─────────────────────────────────────────────────────────────────────
 
