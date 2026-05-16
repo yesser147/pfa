@@ -178,4 +178,57 @@ async function sendJustificationConfirmation(to, studentName, aiResult, dbMessag
     });
 }
 
-module.exports = { sendVerificationEmail, sendPasswordResetEmail,sendJustificationConfirmation };
+/**
+ * Send a confirmation email when an internship document is validated and saved.
+ * @param {string} to - Recipient student email address
+ * @param {string} studentName - Full name of the student
+ * @param {Object} internshipData - The parsed/saved internship record details
+ */
+async function sendInternshipValidationEmail(to, studentName, internshipData) {
+    const transporter = nodemailer.createTransport({
+        host: 'smtp.gmail.com',
+        port: 465,
+        secure: true,
+        auth: {
+            user: process.env.EMAIL_USER,
+            pass: process.env.EMAIL_PASS
+        }
+    });
+
+    const emailHTML = `
+        <div style="font-family: Arial, sans-serif; max-width:600px; margin:20px auto; padding:20px; background:#fff; border-radius:8px; border: 1px solid #eee;">
+            <h2 style="color:#1d4ed8;">💼 Internship Document Validated Successfully</h2>
+            <p style="color:#555; line-height:1.6;">Hello <strong>${studentName}</strong>,</p>
+            <p style="color:#555; line-height:1.6;">Great news! Atlas AI has processed and successfully validated your internship attestation document.</p>
+            
+            <div style="background-color: #f8fafc; border-left: 4px solid #3b82f6; padding: 16px; border-radius: 8px; margin-bottom: 20px; color: #334155;">
+                <h3 style="margin: 0 0 12px 0; color: #0f172a; font-size: 16px;">Internship Profile Details:</h3>
+                <p style="margin: 0 0 8px 0;"><strong>Enterprise/Company:</strong> ${internshipData.enterpriseName}</p>
+                <p style="margin: 0 0 8px 0;"><strong>Department:</strong> ${internshipData.department || 'N/A'}</p>
+                <p style="margin: 0 0 8px 0;"><strong>Stated Duration:</strong> ${internshipData.durationMonths} Months (${internshipData.durationDays} calendar days)</p>
+                <p style="margin: 0 0 8px 0;"><strong>Timeline Period:</strong> ${internshipData.startDate} to ${internshipData.endDate}</p>
+                <p style="margin: 0 0 8px 0;"><strong>Supervisor Name:</strong> ${internshipData.supervisorName || 'N/A'}</p>
+                
+                <div style="margin-top: 12px; border-top: 1px solid #e2e8f0; padding-top: 8px;">
+                    <p style="margin: 0; font-style: italic; color: #475569;">
+                        <strong>Extracted Mission:</strong> "${internshipData.project || 'No summary description extracted.'}"
+                    </p>
+                </div>
+            </div>
+
+            <p style="color:#555; line-height:1.6;">This record has been officially committed to your permanent tracking profile. You can inspect your timeline history or download the copy from your student dashboard anytime.</p>
+            
+            <hr style="margin-top:20px; border:none; border-top:1px solid #eee;">
+            <p style="font-size:12px; color:#888; text-align:center;">This is an automated documentation notification from SocialSphere / CampusHub.</p>
+        </div>
+    `;
+
+    await transporter.sendMail({
+        from: process.env.EMAIL_USER,
+        to,
+        subject: `🎉 Internship Confirmed: ${internshipData.enterpriseName} - SocialSphere`,
+        html: emailHTML
+    });
+}
+
+module.exports = { sendVerificationEmail, sendPasswordResetEmail,sendJustificationConfirmation,sendInternshipValidationEmail };
