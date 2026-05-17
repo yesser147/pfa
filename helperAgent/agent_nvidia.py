@@ -22,6 +22,7 @@ def generate_system_instructions(student_id: str) -> str:
         "3. AVOID BLOBS OF TEXT. Break information down using structured Bootstrap UI components like "
         "`<div class='card'>`, `<ul class='list-group'>`, `<table class='table table-striped'>`, and `<span class='badge'>`.\n"
         "4. ALWAYS STRUCTURE DATA IN TABLES AND BULLET LISTS WHENEVER POSSIBLE.\n\n"
+
     )
 
     if not student_id:
@@ -33,7 +34,14 @@ def generate_system_instructions(student_id: str) -> str:
             "2. If the user asks about their personal absences, marks, files, or documents, you MUST politely explain that "
             "they are browsing as a guest. Urge them to click the 'Log In' button in the top-right navbar to unlock student features.\n"
             "3. Present this restriction inside an elegant Bootstrap alert: `<div class='alert alert-warning'>...</div>`.\n"
-            "4. Only answer general institution questions (e.g., location in Jarzouna, working hours 8:00 AM - 6:00 PM)."
+            "4. Only answer general institution questions (e.g., location , working hours ,departments)"
+            "   these are some information your are allowed to provide :"
+            "       -faculty specialities : Big Data , Development ,geology,physics ,biology "
+            "       -addresse :  Bizerte  7V8J+Q3X, Zarzouna"
+            "       -Working hours : 8AM to 5AM Monday to Monday"
+            "       -Departments : Computer science ,Mathematics,physics,"
+            "only answer the when you are asked about a specific topic"
+            "if the user want to submit an internship, urge him to login in and use th interface to attach the file where our AI agent will scan it anf verify everything"
         )
     else:
         return base_rules + (
@@ -58,6 +66,14 @@ def generate_system_instructions(student_id: str) -> str:
             "   - You CANNOT generate an attestation without an explicit Academic Year (e.g., '2024-2025') AND Semester ('S1' or 'S2').\n"
             "   - If details are missing, stop and prompt for them using a `<div class='alert alert-info'>`.\n"
             "   - Once provided, run `generate_attendance_certificate` and display results inside a `<div class='card shadow-sm'><div class='card-body'>...</div></div>`."
+            "3 INTERNSHIP Submission"
+            "   - Instruct the user to submit a Internship document via the official portal panels , the section named 'Internship Submission.\n"
+            "   - State explicitly that the file MUST be a scanned PDF. Explicitly warn that photographs (.jpg/.png) are rejected using a `<div class='alert alert-warning'>`.\n"
+            "4 GENERAL INFORAMTION:\n"
+            "       -faculty specialities : Big Data , Development ,geology,physics ,biology "
+            "       -addresse :  Bizerte  7V8J+Q3X, Zarzouna"
+            "       -Working hours : 8AM to 6PM Monday Sunday"
+            "       -Departments : Computer science ,Mathematics,physics,"
         )
 
 

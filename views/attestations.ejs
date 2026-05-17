@@ -269,16 +269,7 @@
         </section>
     </main>
 
-    <div class="fixed bottom-6 right-6 z-50">
-        <button id="toggle-chat"
-                class="bg-sky-600 hover:bg-sky-700 text-white rounded-full h-16 w-16 shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110 focus:outline-none relative">
-            <i class="fa-solid fa-comment-dots text-3xl"></i>
-            <span class="absolute top-0 right-0 flex h-4 w-4">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-4 w-4 bg-rose-500 border-2 border-white"></span>
-            </span>
-        </button>
-    </div>
+
 
     <script>
         const matriculeEtudiant = "<%= etudiant.nationalId || etudiant.studentId || '' %>";
@@ -370,21 +361,7 @@
             }
         });
 
-        const chatWindow = document.getElementById('ai-chat-window');
-        const toggleBtn = document.getElementById('toggle-chat');
-        const closeBtn = document.getElementById('close-chat');
-        const notificationPing = toggleBtn?.querySelector('.absolute.top-0');
-        function toggleChat() {
-            if (chatWindow) chatWindow.classList.toggle('active');
-            if (notificationPing) notificationPing.style.display = 'none';
-        }
-        if (toggleBtn) toggleBtn.addEventListener('click', toggleChat);
-        if (closeBtn) closeBtn.addEventListener('click', toggleChat);
-        document.addEventListener('click', function(e) {
-            if (chatWindow && !chatWindow.contains(e.target) && !toggleBtn.contains(e.target)) {
-                chatWindow?.classList.remove('active');
-            }
-        });
+
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </body>
