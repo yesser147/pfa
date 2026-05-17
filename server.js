@@ -19,7 +19,7 @@ const chatRoutes = require('./routes/chatRoutes');
 const assitantRoutes=require("./routes/aihelperRoute")
 const toolsRoutes=require("./routes/tools");
 const internshipRoutes=require("./routes/internships");
-
+const profileRoutes = require('./routes/profileRoutes');
 const app = express();
 
 app.use(cors());
@@ -52,6 +52,7 @@ app.use('/api/assistantAgent',assitantRoutes)
 app.use("/api/tools",toolsRoutes)
 app.use("/api/internships",internshipRoutes)
 
+app.use('/profile', profileRoutes);
 // Connexion MongoDB
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('MongoDB connecté'))
